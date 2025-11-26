@@ -1,0 +1,57 @@
+<div class="layout">
+
+  <header class="top-bar">
+    <div class="logo">
+      <img src="/LogoMemoryGuard.png" alt="logo">
+    </div>
+
+    <div class="connection-status" [ngClass]="isConnected ? 'online' : 'offline'">
+      {{ isConnected ? 'Conectado' : 'Desconectado' }}
+      <span class="user-icon">👤</span>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <div class="left-panel" *ngIf="detections.length > 0">
+      <img class="detected-photo" src='{{detections[0].data.name}}.png' alt='${{detections[0].data.name}}.png'>
+
+      <ul class="detected-info">
+        <li>{{ detections[0].data.name || 'Desconocido' }}</li>
+        <li>{{ detections[0].data.risk }}</li>
+        <li>Detectado a las {{ detections[0].timestamp | date: 'shortTime' }}</li>
+      </ul>
+
+      <h2 class="brand">MemoryGuard</h2>
+    </div>
+
+    <div class="left-panel empty" *ngIf="detections.length === 0">
+      <p class="no-info">Sin detecciones aún</p>
+      <h2 class="brand">MemoryGuard</h2>
+    </div>
+
+    <div class="alerts-panel">
+
+      <div *ngFor="let d of detections; let i = index"
+           class="alert-card"
+           [ngClass]="d.data.risk.toLowerCase()">
+
+        <div class="alert-header">
+          <span class="alert-name">{{ d.data.name }}</span>
+          <span class="alert-number">#{{ detections.length - i }}</span>
+        </div>
+
+        <div class="alert-body">
+          <p><strong>Riesgo: </strong> {{ d.data.risk }}</p>
+          <p><strong>Confianza: </strong> {{ (d.data.confidence * 100).toFixed(1) }}%</p>
+          <p><strong>Edad: </strong> {{ d.data.age || "No disponible" }}</p>
+          <p><strong>Personalidad: </strong> {{ d.data.personality || "No disponible" }}</p>
+          <p><strong>Antecedentes: </strong> {{ d.data.antecedents || "No disponible" }}</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

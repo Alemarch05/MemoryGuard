@@ -1,0 +1,5 @@
+name,age,personality,antecedents,risk_label,photo_path
+juan,32,impulsivo,robos menores,medio,fotos/juan.png
+carlos,22,tranquilo,sin antecedentes,bajo,fotos/carlos4.png;fotos/carlos5.png;fotos/carlos6.png;fotos/carlos7.png;fotos/carlos8.png;fotos/carlos9.png;fotos/carlos10.png
+miguel,41,agresivo,peleas,alto,fotos/miguel.png
+ana,37,calmada,sin antecedentes,bajo,fotos/ana.png;fotos/ana1.png;fotos/ana2.png
